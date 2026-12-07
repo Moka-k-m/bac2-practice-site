@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>باكالوريا تانية — تدرّب على أي تدريب في منهجك</title>
+<meta name="description" content="منصة تدريب تفاعلية لطلاب الصف الثاني الثانوي بنظام البكالوريا المصرية: أسئلة بتصحيح فوري وشرح، وحل أي تدريب في المنهج خطوة بخطوة.">
+<link rel="stylesheet" href="fonts/cairo.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#/" data-nav="home">
+      <span class="brand-mark">ب</span>
+      <span class="brand-txt">
+        <strong>باكالوريا تانية</strong>
+        <small>اتدرّب على أي تدريب في منهجك</small>
+      </span>
+    </a>
+    <nav class="top-nav">
+      <a href="#/" data-nav="home" class="nav-link">المواد</a>
+      <a href="#/solve" data-nav="solve" class="nav-link">حل تدريب</a>
+      <a href="#/teacher" data-nav="teacher" class="nav-link">المعلم</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ============ HOME ============ -->
+  <section class="view" id="view-home">
+    <div class="wrap">
+      <div class="hero">
+        <p class="kicker">مسار الهندسة وعلوم الحاسب · البرمجة والذكاء الاصطناعي · الصف الثاني</p>
+        <h1>اتدرّب على أي حاجة<br><span class="grad">في منهجك</span></h1>
+        <p class="lede">أسئلة تفاعلية على وحدات كتابك، بتصحيح فوري وشرح لكل إجابة، وحل أي تدريب خطوة بخطوة. اختار المادة وابدأ.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="cta-start">ابدأ التدريب</button>
+          <a class="btn btn-ghost" href="#/custom">امتحان على مزاجك</a>
+          <a class="btn btn-ghost" href="#/solve">حل تدريب من كتابك</a>
+        </div>
+        <div class="hero-stats" id="hero-stats"></div>
+      </div>
+
+      <h2 class="sec-title" id="subjects-title">المواد</h2>
+      <div class="subjects" id="subjects"></div>
+
+      <h2 class="sec-title">تأسيس</h2>
+      <p class="lede sm">قسمين منفصلين عن المنهج، من الصفر: جرامر إنجليزي ونحو عربي. مش جزء من دروس الكتاب ومش داخلين في عدّاده.</p>
+      <div class="subjects" id="foundation"></div>
+
+      <p class="note-box">
+        المواد هنا هي مواد مسار الهندسة وعلوم الحاسب بالبرمجة والذكاء الاصطناعي: اللغة العربية واللغة الأجنبية الأولى
+        والتاريخ المصري والثقافة المالية، ومعاها المادة التخصصية «البرمجة والذكاء الاصطناعي».
+        وحدات مادة البرمجة مأخوذة من فهرس كتاب الطالب الرسمي (وزارة التربية والتعليم، البكالوريا المصرية 2026/2027)،
+        والأسئلة مكتوبة على نفس المفاهيم.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ============ UNITS ============ -->
+  <section class="view" id="view-units" hidden>
+    <div class="wrap narrow">
+      <div class="pbar">
+        <button class="icon-btn" data-nav="home" aria-label="رجوع">→</button>
+        <div class="pbar-mid"><span id="u-subject">المادة</span></div>
+      </div>
+      <h1 class="h1-sm" id="u-title">الوحدات</h1>
+      <p class="lede sm" id="u-sub"></p>
+      <div class="units" id="units"></div>
+    </div>
+  </section>
+
+  <!-- ============ FOUNDATION TOPIC ============ -->
+  <section class="view" id="view-topic" hidden>
+    <div class="wrap narrow">
+      <div class="pbar">
+        <button class="icon-btn" data-nav="home" aria-label="رجوع">→</button>
+        <div class="pbar-mid"><span id="t-subject">التأسيس</span></div>
+      </div>
+      <h1 class="h1-sm" id="t-title">الموضوع</h1>
+      <div class="lesson" id="t-body"></div>
+    </div>
+  </section>
+
+  <!-- ============ PRACTICE ============ -->
+  <section class="view" id="view-practice" hidden>
+    <div class="wrap narrow">
+      <div class="pbar">
+        <button class="icon-btn" data-nav="home" aria-label="رجوع">→</button>
+        <div class="pbar-mid">
+          <span id="p-subject">المادة</span>
+          <div class="bar"><i id="p-fill"></i></div>
+        </div>
+        <span class="p-count" id="p-count">1 / 6</span>
+      </div>
+      <div id="q-area"></div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="view" id="view-result" hidden>
+    <div class="wrap narrow">
+      <div class="result-card">
+        <div class="ring" id="r-ring"><span id="r-score">0%</span></div>
+        <h2 id="r-title">خلصت التدريب</h2>
+        <p id="r-sub" class="muted"></p>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="r-retry-wrong">جرّب اللي غلطت فيه</button>
+          <button class="btn btn-ghost" id="r-again">أعد من الأول</button>
+          <button class="btn btn-ghost" id="r-picker" hidden>امتحان تاني بدروس تانية</button>
+          <button class="btn btn-ghost" data-nav="home">مواد تانية</button>
+        </div>
+        <div id="r-review" class="review" hidden></div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ============ CUSTOM EXAM ============ -->
+  <section class="view" id="view-custom" hidden>
+    <div class="wrap narrow">
+      <div class="pbar">
+        <button class="icon-btn" data-nav="home" aria-label="رجوع">→</button>
+        <div class="pbar-mid"><span>البرمجة والذكاء الاصطناعي</span></div>
+      </div>
+      <h1 class="h1-sm">امتحان على مزاجك</h1>
+      <p class="lede sm">اختار الدروس اللي عايز تتدرب عليها، والموقع يجمّع لك امتحان منها بس. نفس تقسيم امتحان الوزارة: نص الدرجات اختيار من متعدد ونص مقالي، والأسئلة مرتّبة من الأسهل للأصعب، ومفيش سؤال بيتكرر في نفس الامتحان.</p>
+      <div class="pick-tools">
+        <button class="btn btn-ghost sm" id="c-all">كل الدروس</button>
+        <button class="btn btn-ghost sm" id="c-none">امسح الاختيار</button>
+      </div>
+      <div class="pick-list" id="c-list"></div>
+      <p class="tiny muted pick-lbl">حجم الامتحان</p>
+      <div class="sizes" id="c-size"></div>
+      <p class="tiny muted" id="c-info"></p>
+      <button class="btn btn-primary wide" id="c-start">ابدأ الامتحان</button>
+      <p class="note-box sm">درجة الاختيار من متعدد بتتحسب لوحدها، ودرجة كل سؤال مقالي (درجتين) بتتحسب بالتصحيح الذكي بعد التسليم، ومفيش تصحيح ذاتي.</p>
+    </div>
+  </section>
+
+  <!-- ============ TEACHER ============ -->
+  <section class="view" id="view-teacher" hidden>
+    <div class="wrap narrow">
+      <h1 class="h1-sm">المعلم</h1>
+      <p class="lede sm">اسأل في أي حاجة في منهج البكالوريا، وأنا أشرحها بخطوات. مش هساعد في حاجات بره المنهج.</p>
+      <div class="chat" id="t-log"></div>
+      <label class="field">
+        <span>سؤالك</span>
+        <textarea id="t-text" rows="3" placeholder="مثال: اشرح الفرق بين التشفير المتماثل والمفتاح العام بمثال."></textarea>
+      </label>
+      <button class="btn btn-primary wide" id="t-send">ابعت</button>
+      <p class="tiny muted" id="t-status"></p>
+      <p class="note-box sm">الإجابات بتتولّد بالذكاء الاصطناعي وممكن تغلط. راجعها مع كتابك أو مع مدرسك قبل ما تعتمد عليها.</p>
+    </div>
+  </section>
+
+  <!-- ============ SOLVER ============ -->
+  <section class="view" id="view-solve" hidden>
+    <div class="wrap narrow">
+      <h1 class="h1-sm">حل أي تدريب في المنهج</h1>
+      <p class="lede sm">اكتب نص التدريب من كتابك أو الملزمة، واختار المادة، وهيطلعلك الحل خطوة بخطوة.</p>
+
+      <label class="field">
+        <span>المادة</span>
+        <select id="s-subject"></select>
+      </label>
+
+      <label class="field">
+        <span>التدريب</span>
+        <textarea id="s-text" rows="6" placeholder="مثال: حل المعادلة ٢س² − ٥س + ٣ = ٠، واذكر نوع الجذور."></textarea>
+      </label>
+
+      <button class="btn btn-primary wide" id="s-go">احللّها</button>
+      <p class="tiny muted" id="s-status"></p>
+
+      <div id="s-out" class="solver-out" hidden></div>
+
+      <p class="note-box sm">
+        الحل بيتولّد بالذكاء الاصطناعي، فممكن يغلط في خطوة. راجعه مع كتابك أو مع مدرسك قبل ما تعتمد عليه،
+        ولو حسيت إن الحل مش مفهوم قولي وأنا أحسّنه.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>باكالوريا تانية · تدريب مجاني لطلاب الصف الثاني الثانوي</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="coding_l11.js"></script>
+<script src="coding_l12.js"></script>
+<script src="coding_l13.js"></script>
+<script src="coding_l14.js"></script>
+<script src="coding_l21.js"></script>
+<script src="coding_l22.js"></script>
+<script src="coding_l23.js"></script>
+<script src="coding_l31.js"></script>
+<script src="coding_l32.js"></script>
+<script src="coding_l33.js"></script>
+<script src="coding_l41.js"></script>
+<script src="coding_l42.js"></script>
+<script src="coding_l43.js"></script>
+<script src="coding_l44.js"></script>
+<script src="coding_ex1.js"></script>
+<script src="coding_ex2.js"></script>
+<script src="coding_ex3.js"></script>
+<script src="coding_ex4.js"></script>
+<script src="coding_l51.js"></script>
+<script src="coding_l52.js"></script>
+<script src="coding_l53.js"></script>
+<script src="coding_ex5.js"></script>
+<script src="coding_l61.js"></script>
+<script src="coding_l62.js"></script>
+<script src="coding_l63.js"></script>
+<script src="coding_ex6.js"></script>
+<script src="coding_l71.js"></script>
+<script src="coding_l72.js"></script>
+<script src="coding_l73.js"></script>
+<script src="coding_ex7.js"></script>
+<script src="coding.js"></script>
+<script src="history_units.js"></script>
+<script src="config.js"></script>
+<script src="history_l11.js"></script>
+<script src="history_l12.js"></script>
+<script src="history_l13.js"></script>
+<script src="history_l14.js"></script>
+<script src="history_ex1.js"></script>
+<script src="history_l21.js"></script>
+<script src="history_l22.js"></script>
+<script src="history_l23.js"></script>
+<script src="history_l24.js"></script>
+<script src="history_ex2.js"></script>
+<script src="history_l31.js"></script>
+<script src="history_l32.js"></script>
+<script src="history_l33.js"></script>
+<script src="history_l34.js"></script>
+<script src="history_ex3.js"></script>
+<script src="history_l41.js"></script>
+<script src="history_l42.js"></script>
+<script src="history_l43.js"></script>
+<script src="history_l44.js"></script>
+<script src="history_ex4.js"></script>
+<script src="history_l51.js"></script>
+<script src="history_l52.js"></script>
+<script src="history_l53.js"></script>
+<script src="history_l54.js"></script>
+<script src="history_ex5.js"></script>
+<script src="history_l61.js"></script>
+<script src="history_l62.js"></script>
+<script src="history_l63.js"></script>
+<script src="history_l64.js"></script>
+<script src="history_ex6.js"></script>
+<script src="arabic_a11.js"></script>
+<script src="arabic_a12.js"></script>
+<script src="arabic_a13.js"></script>
+<script src="arabic_ex1.js"></script>
+<script src="arabic_ex2.js"></script>
+<script src="arabic_a21.js"></script>
+<script src="arabic_a22.js"></script>
+<script src="arabic_a23.js"></script>
+<script src="arabic_a31.js"></script>
+<script src="arabic_a32.js"></script>
+<script src="arabic_a33.js"></script>
+<script src="arabic_ex3.js"></script>
+<script src="arabic_a41.js"></script>
+<script src="arabic_a42.js"></script>
+<script src="arabic_a43.js"></script>
+<script src="arabic_ex4.js"></script>
+<script src="arabic_a51.js"></script>
+<script src="arabic_a52.js"></script>
+<script src="arabic_a53.js"></script>
+<script src="arabic_ex5.js"></script>
+<script src="arabic_a61.js"></script>
+<script src="arabic_a62.js"></script>
+<script src="arabic_a63.js"></script>
+<script src="arabic_ex6.js"></script>
+<script src="english_ex2.js"></script>
+  <script src="english_ex1.js"></script>
+  <script src="english_l11.js"></script>
+<script src="english_l12.js"></script>
+<script src="english_l13.js"></script>
+<script src="english_l14.js"></script>
+<script src="english_l21.js"></script>
+<script src="english_l22.js"></script>
+<script src="english_l23.js"></script>
+<script src="english_l24.js"></script>
+<script src="english_l31.js"></script>
+<script src="english_l32.js"></script>
+<script src="english_l33.js"></script>
+<script src="english_l34.js"></script>
+<script src="english_ex3.js"></script>
+<script src="english_l41.js"></script>
+<script src="english_l42.js"></script>
+<script src="english_l43.js"></script>
+<script src="english_l44.js"></script>
+<script src="english_ex4.js"></script>
+<script src="english_l51.js"></script>
+<script src="english_l52.js"></script>
+<script src="english_l53.js"></script>
+<script src="english_l54.js"></script>
+<script src="english_ex5.js"></script>
+<script src="grammar_found.js"></script>
+<script src="nahw_found.js"></script>
+<script src="explanations.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
