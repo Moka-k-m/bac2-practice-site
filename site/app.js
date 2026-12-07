@@ -237,6 +237,19 @@ function unitsFor(id) {
   return b ? [{ id: 'all', name: 'مهارات أساسية', qs: b }] : [];
 }
 
+/* الدرس اللي بعده: ترتيب الدروس زي data.js، مع تخطي امتحانات الوحدات والدروس القديمة */
+function nextLessonOf(subjectId, unitId) {
+  const list = unitsFor(subjectId);
+  const i = list.findIndex(u => u.id === unitId);
+  if (i < 0) return null;
+  for (let j = i + 1; j < list.length; j++) {
+    const u = list[j];
+    if (u.legacy || /ex\d+$/.test(u.id)) continue;
+    return u;
+  }
+  return null;
+}
+
 const currentQs = () => (unitById(state.subjectId, state.unitId) || { qs: [] }).qs;
 
 function startQuiz(subjectId, unitId) {
@@ -420,6 +433,23 @@ function answer(pick) {
   });
 }
 
+function wireNextLesson() {
+  const btn = $('#r-next');
+  if (!btn) return;
+  const hasUnit = state.subjectId && state.unitId && state.unitId !== 'custom';
+  const nx = hasUnit ? nextLessonOf(state.subjectId, state.unitId) : null;
+  btn.hidden = false;
+  if (nx) {
+    btn.textContent = 'الدرس اللي بعده: ' + nx.name + ' →';
+    btn.onclick = () => { location.hash = '#/t/' + state.subjectId + '/' + nx.id; };
+  } else if (hasUnit) {
+    btn.textContent = 'ارجع لدروس المادة →';
+    btn.onclick = () => { location.hash = '#/s/' + state.subjectId; };
+  } else {
+    btn.hidden = true;
+  }
+}
+
 function finishExam(qs) {
   let mcqTotal = 0, mcqRight = 0, essayCount = 0, essayMarks = 0;
   const review = [];
@@ -450,6 +480,7 @@ function finishExam(qs) {
   $('#r-retry-wrong').hidden = true;
   const pk = $('#r-picker');
   if (pk) pk.hidden = state.unitId !== 'custom';
+  wireNextLesson();
   show('result');
 }
 
@@ -482,6 +513,7 @@ function finishQuiz() {
   const essayNote = essayN ? ` والمقالي ${ar(essayN)} سؤال، كل سؤال درجتين = ${ar(essayMarks)} درجة، ودرجتهم بتتحسب بالتصحيح الذكي لكل سؤال.` : '';
   $('#r-sub').textContent = `الاختيار من متعدد: ${ar(score)} من ${ar(total)}.${essayNote} مجموع الدرس كله ${ar(total + essayMarks)} درجة، والنسبة اللي فوق للاختيار من متعدد بس. ${state.wrong.length ? 'تحب تعيد اللي غلطت فيه؟' : 'كمّل على مادة تانية.'}`;
 
+  wireNextLesson();
   const wrongBtn = $('#r-retry-wrong');
   wrongBtn.hidden = state.wrong.length === 0;
   wrongBtn.onclick = () => {
@@ -873,10 +905,17 @@ function renderTopic(subjectId, unitId) {
   const mcq = u.qs.filter(q => q.type === 'mcq').length;
   const wr = u.qs.filter(q => q.type === 'essay').length;
   const exp = (typeof EXPLANATIONS !== 'undefined' && EXPLANATIONS[unitId]) ? EXPLANATIONS[unitId] : null;
+  const nx = nextLessonOf(subjectId, unitId);
+  const nextBtn = nx
+    ? '<button class="btn btn-ghost wide" id="t-next">الدرس اللي بعده: ' + esc(nx.name) + ' →</button>'
+    : '<a class="btn btn-ghost wide" id="t-back" href="#/s/' + subjectId + '">ارجع لدروس المادة →</a>';
   $('#t-body').innerHTML = (exp ? explainHTML(exp) : '') + src + (u.blocks || []).map(blockHTML).join('') +
     '<div class="fstart"><button class="btn btn-primary wide" id="t-start">ابدأ التمارين — ' + ar(u.qs.length) + ' تمرين</button>' +
+    nextBtn +
     '<p class="tiny muted">الموضوع ' + ar(idx + 1) + ' من ' + ar(list.length) + ' · ' + ar(mcq) + ' اختياري + ' + ar(wr) + ' مكتوب</p></div>';
   $('#t-start').addEventListener('click', () => startQuiz(subjectId, unitId));
+  const tNext = $('#t-next');
+  if (tNext && nx) tNext.addEventListener('click', () => { location.hash = '#/t/' + subjectId + '/' + nx.id; });
   const expGo = $('#exp-go');
   if (expGo) expGo.addEventListener('click', () => {
     const t = $('#t-start');
